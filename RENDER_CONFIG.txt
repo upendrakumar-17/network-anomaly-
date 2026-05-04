@@ -1,0 +1,49 @@
+# Deployment Setup Script for Render
+# This file documents what to configure on Render.com
+
+## BACKEND SERVICE CONFIGURATION
+
+### Backend Build & Start Commands
+- **Build**: `npm install`
+- **Start**: `npm start`
+
+### Backend Environment Variables
+```
+NODE_ENV=production
+PORT=3001
+FRONTEND_URL=https://your-vercel-app.vercel.app
+GEMINI_API_KEY=your_actual_key_here
+ML_API_URL=https://your-ml-api-url.onrender.com
+```
+
+### Backend Deploy Settings
+- Plan: Free (or paid if needed)
+- Region: Pick closest to your users
+- Auto-deploy: Yes
+
+---
+
+## ML API SERVICE CONFIGURATION
+
+### ML API Build & Start Commands
+- **Build**: `pip install -r requirements.txt`
+- **Start**: `gunicorn --bind 0.0.0.0:5000 --workers 2 app:app`
+- **Root Directory**: `./Nmap_AI/ml_api`
+
+### ML API Environment Variables
+```
+FLASK_ENV=production
+PORT=5000
+ALLOWED_ORIGINS=https://your-vercel-app.vercel.app,https://netscan-backend.onrender.com
+PCAP_DIR=/app/pcaps
+RESULTS_DIR=/app/results
+MODEL_PATH=/app/network_anomaly_detection_model.joblib
+```
+
+---
+
+## QUICK LINKS
+- Render Dashboard: https://render.com/dashboard
+- Render Docs: https://render.com/docs
+- Check Logs: Service → Logs tab
+- Health Check: Backend URL + /health
